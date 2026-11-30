@@ -29,7 +29,7 @@ public class Sword {
         originY = region.getRegionHeight() * 0.15f;
         switch (action) {
             case IDLE, STEP -> {
-                x = anchorX + 15f * dir;
+                x = anchorX + 60f * dir;
                 y = anchorY;
                 rotation = -25f * dir;
             }
@@ -43,11 +43,11 @@ public class Sword {
                 rotation = -10f * dir;
                 if (progression < 0.25) {
                     float localProg = progression / 0.25f;
-                    offsetX = Interpolation.pow3Out.apply(15f * dir, 45f * dir, localProg);
+                    offsetX = Interpolation.pow3Out.apply(60f * dir, 100f * dir, localProg);
                     rotation = Interpolation.pow3Out.apply(-25f * dir, -10f * dir, localProg);
                 } else if (progression > 0.75) {
                     float localProg = (progression - 0.75f) / 0.25f;
-                    offsetX = Interpolation.pow2Out.apply(45f * dir, 15f * dir, localProg);
+                    offsetX = Interpolation.pow2Out.apply(100f * dir, 60f * dir, localProg);
                     rotation = Interpolation.pow2Out.apply(-10f * dir, -25f * dir, localProg);
                 }
                 x = anchorX + offsetX;
