@@ -8,9 +8,6 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.ScreenAdapter;
 
-import java.util.ArrayList;
-import java.util.List;
-
 public class CombatScreen extends ScreenAdapter {
     Sword sword;
     MusicManager bgm;
@@ -117,7 +114,7 @@ public class CombatScreen extends ScreenAdapter {
             if (Math.abs(lStickX) > 0.2f) {
                 float rStickDir = Math.signum(rStickX);
                 float lStickDir = Math.signum(lStickX);
-                desiredAction = (rStickDir == lStickDir) ? ActionType.THROW : ActionType.PARRY;
+                desiredAction = (rStickDir == lStickDir) ? ActionType.THRUST : ActionType.PARRY;
             } else {
                 desiredAction = ActionType.CUT;
             }
@@ -174,7 +171,7 @@ public class CombatScreen extends ScreenAdapter {
                 float futureStartX = (currentAction == ActionType.STEP) ? targetX : startX;
                 switch (queuedAction) {
                     case PARRY :
-                    case THROW :
+                    case THRUST:
                     case STEP :
                         queuedTargetX = futureStartX + (150f * Math.signum(lStickX));
                         break;
@@ -203,7 +200,7 @@ public class CombatScreen extends ScreenAdapter {
         actionProgression = Math.max(0f, Math.min(1f, actionProgression));
 
         switch (currentAction) {
-            case THROW:
+            case THRUST:
                 //System.out.println("THROW");
                 if (actionProgression < 0.3f) {
                     float localProg = actionProgression / 0.3f;
@@ -234,7 +231,7 @@ public class CombatScreen extends ScreenAdapter {
 
         if (actionTimer <= 0) {
             this.actionProgression = 0f;
-            if (currentAction == ActionType.THROW || currentAction == ActionType.PARRY) {
+            if (currentAction == ActionType.THRUST || currentAction == ActionType.PARRY) {
                 playerX = startX;
             } else if (currentAction == ActionType.STEP) {
                 playerX = targetX;

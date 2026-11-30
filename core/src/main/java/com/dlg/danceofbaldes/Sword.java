@@ -53,7 +53,7 @@ public class Sword {
                 x = anchorX + offsetX;
                 y = anchorY;
             }
-            case THROW -> {
+            case THRUST -> {
                 float offsetX;
                 if (progression < 0.1) {
                     float localProg = progression / 0.1f;
