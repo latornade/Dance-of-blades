@@ -3,7 +3,7 @@ package com.dlg.danceofbaldes;
 public enum ActionType {
     IDLE,
     CUT,
-    THROW,
+    THRUST,
     PARRY,
     STEP,
 }
